@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,12 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Morning Briefing & Control Center</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
@@ -22,7 +21,6 @@
         }
 
         :root {
-            /* Default: Aqua */
             --card-bg: #FFFFFF;
             --header-bg: linear-gradient(135deg, #74BFB8 0%, #56A39C 100%);
             --pastel-soft: #F1FAF9;
@@ -33,6 +31,7 @@
             --text-main: #212D2C;
             --text-muted: #5F7573;
             --text-accent: #3A7A74;
+            --quote-tint: #DDF3F0;
         }
 
         [data-theme="mint"] {
@@ -45,6 +44,7 @@
             --text-main: #212C26;
             --text-muted: #5F7468;
             --text-accent: #3E7B59;
+            --quote-tint: #E1F3E7;
         }
 
         [data-theme="lemon-ice-cream"] {
@@ -57,6 +57,7 @@
             --text-main: #2D291C;
             --text-muted: #756E56;
             --text-accent: #826921;
+            --quote-tint: #FBF0C4;
         }
 
         [data-theme="ice-blue"] {
@@ -69,6 +70,7 @@
             --text-main: #202930;
             --text-muted: #5E6F7D;
             --text-accent: #3C6A8F;
+            --quote-tint: #DFEFFB;
         }
 
         [data-theme="powder-rose"] {
@@ -81,6 +83,7 @@
             --text-main: #2E2628;
             --text-muted: #7D6D72;
             --text-accent: #7A4B59;
+            --quote-tint: #F6E0E7;
         }
 
         [data-theme="apricot"] {
@@ -93,6 +96,7 @@
             --text-main: #2E2521;
             --text-muted: #7A685F;
             --text-accent: #854E32;
+            --quote-tint: #FBE6D8;
         }
 
         [data-theme="cotton-candy"] {
@@ -105,6 +109,7 @@
             --text-main: #2E232A;
             --text-muted: #7A6371;
             --text-accent: #85436B;
+            --quote-tint: #F7DDEC;
         }
 
         [data-theme="mint-dew"] {
@@ -117,6 +122,7 @@
             --text-main: #202D29;
             --text-muted: #5E756E;
             --text-accent: #387A65;
+            --quote-tint: #DDF2EB;
         }
 
         [data-theme="pistachio"] {
@@ -129,6 +135,7 @@
             --text-main: #262C20;
             --text-muted: #68735E;
             --text-accent: #55703A;
+            --quote-tint: #EAF2DD;
         }
 
         [data-theme="butterscotch"] {
@@ -141,6 +148,7 @@
             --text-main: #2E2720;
             --text-muted: #786B5E;
             --text-accent: #7F5325;
+            --quote-tint: #F5E4D0;
         }
 
         body {
@@ -200,15 +208,73 @@
         .text-muted-color {
             color: var(--text-muted);
         }
+
+        /* Glassmorphism treatment */
+        .widget-sheet {
+            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.62) 48%, rgba(255,255,255,.46));
+            border: 1px solid rgba(255,255,255,.82);
+            outline: 1px solid var(--pastel-border);
+            box-shadow: 0 22px 55px -20px rgba(46,38,40,.12),
+                        inset 0 1.5px 1px rgba(255,255,255,.95),
+                        0 5px 18px rgba(255,255,255,.28);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            transition: border-color .3s ease, background .3s ease;
+        }
+
+        .colored-header-banner {
+            background: linear-gradient(135deg, rgba(255,255,255,.23), transparent 42%), var(--header-bg);
+            border: 1px solid rgba(255,255,255,.42);
+            box-shadow: 0 9px 24px -9px rgba(30,24,26,.2),
+                        inset 0 1px 1px rgba(255,255,255,.42);
+            backdrop-filter: blur(18px) saturate(155%);
+            -webkit-backdrop-filter: blur(18px) saturate(155%);
+            transition: background .3s ease;
+        }
+
+        .inner-box {
+            background: linear-gradient(145deg, rgba(255,255,255,.68), rgba(255,255,255,.34));
+            border: 1px solid rgba(255,255,255,.82);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,.9),
+                        0 8px 20px rgba(60,50,55,.045);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            transition: background .3s ease, border-color .3s ease;
+        }
+
+        /* Brighter pastel quote card: visible colour, still soft and calm. */
+        .quote-card {
+            background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.08)), var(--quote-tint);
+            border: 1px solid rgba(255,255,255,.72);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,.78),
+                        0 5px 14px rgba(60,50,55,.035);
+            backdrop-filter: blur(18px) saturate(135%);
+            -webkit-backdrop-filter: blur(18px) saturate(135%);
+        }
+
+        .energy-btn {
+            background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,255,255,.7));
+            border: 1px solid rgba(255,255,255,.9);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,.95),
+                        0 3px 9px rgba(60,50,55,.045);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .energy-btn.active {
+            background: var(--pastel-check);
+            border: 1.5px solid var(--today-ring);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,.72),
+                        0 4px 12px rgba(60,50,55,.07);
+        }
     </style>
 </head>
 
 <body class="min-h-screen flex items-center justify-center p-2 sm:p-3">
 
-    <!-- WHITE PASTEL GREETING & CONTROL CARD -->
     <div class="w-full max-w-[300px] widget-sheet rounded-2xl p-4">
 
-        <!-- FULL-COLOURED TOP BANNER -->
+        <!-- DATE AND THEME SWITCHER -->
         <div class="colored-header-banner rounded-xl px-3.5 py-2.5 mb-3 flex items-center justify-between gap-2 text-white">
             <span id="live-date" class="text-[10px] font-semibold uppercase tracking-wider text-white/95">
                 TUESDAY, DEC 8
@@ -219,58 +285,68 @@
             </button>
         </div>
 
-        <!-- 10 SOFT PASTEL ACCENT SWITCHER -->
+        <!-- PASTEL ACCENT SWITCHER -->
         <div id="pastel-bar" class="hidden mb-3 p-2 rounded-xl border border-[var(--pastel-border)] grid grid-cols-2 gap-1.5" style="background-color: var(--pastel-soft);">
+
             <button type="button" onclick="setPastelTheme('aqua')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#D9EFEA] text-[#3A7A74] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #74BFB8;"></span>
                 <span class="truncate">Aqua</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('mint')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#DCEEE3] text-[#3E7B59] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #7EC49E;"></span>
                 <span class="truncate">Mint</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('lemon-ice-cream')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#F2E8BE] text-[#826921] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #DFC96B;"></span>
                 <span class="truncate">Lemon Ice Cream</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('ice-blue')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#DCECF8] text-[#3C6A8F] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #86B6DB;"></span>
                 <span class="truncate">Ice Blue</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('powder-rose')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#EFE2E6] text-[#7A4B59] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #D996AA;"></span>
                 <span class="truncate">Powder Rose</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('apricot')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#F3E4DA] text-[#854E32] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #E09E7A;"></span>
                 <span class="truncate">Apricot</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('cotton-candy')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#F2DFEB] text-[#85436B] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #E39AC6;"></span>
                 <span class="truncate">Cotton Candy</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('mint-dew')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#D8EFE7] text-[#387A65] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #75BFA8;"></span>
                 <span class="truncate">Mint Dew</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('pistachio')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#E4ECD9] text-[#55703A] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #9BB87E;"></span>
                 <span class="truncate">Pistachio</span>
             </button>
+
             <button type="button" onclick="setPastelTheme('butterscotch')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#EFE3D5] text-[#7F5325] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #D4A16A;"></span>
                 <span class="truncate">Butterscotch</span>
             </button>
         </div>
 
-        <!-- GREETING SECTION -->
+        <!-- GREETING -->
         <div class="mb-3 px-0.5">
             <h1 id="greeting-heading" class="serif-title text-2xl font-semibold tracking-tight leading-tight" style="color: var(--text-main);">
                 Good Morning,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>
             </h1>
         </div>
 
-        <!-- ENERGY LEVEL CONTROL CENTER -->
+        <!-- ENERGY LEVEL -->
         <div class="inner-box rounded-xl p-2.5 mb-2.5">
             <div class="flex items-center justify-between mb-1.5">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-muted-color">Energy Level</span>
@@ -285,14 +361,16 @@
             </div>
         </div>
 
-        <!-- BOSS LADY MINDSET QUOTES CARD -->
-        <div class="inner-box rounded-xl p-2.5">
+        <!-- MINDSET QUOTES -->
+        <div class="inner-box quote-card rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-muted-color">Mindset Shift</span>
+
                 <button type="button" onclick="nextQuote()" aria-label="Refresh Quote" class="px-1.5 py-0.5 rounded-md bg-white border border-[var(--pastel-border)] text-[9px] font-semibold text-accent-color hover:opacity-80 transition-opacity" title="Next quote">
                     Next
                 </button>
             </div>
+
             <p id="quote-text" class="serif-title text-[15px] italic leading-snug font-semibold tracking-wide transition-opacity duration-150" style="color: var(--text-main);">
                 "IT'S ME VS. ME. EVOLUTION IS THE ONLY COMPETITION."
             </p>
@@ -300,7 +378,6 @@
 
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script>
         const validThemes = [
             'aqua',
@@ -315,7 +392,6 @@
             'butterscotch'
         ];
 
-        // Web Audio API Sound Feedback
         let audioCtx = null;
 
         function initAudio() {
@@ -329,13 +405,17 @@
                 initAudio();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
+
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.12);
+
                 gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
+
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.3);
             } catch (e) {}
@@ -346,22 +426,30 @@
                 initAudio();
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
+
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(180, audioCtx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.04);
+
                 gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
+
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.04);
             } catch (e) {}
         }
 
-        // Time and Greeting Updates
         function updateTimeAndGreeting() {
             const now = new Date();
-            const options = { weekday: 'long', month: 'short', day: 'numeric' };
+            const options = {
+                weekday: 'long',
+                month: 'short',
+                day: 'numeric'
+            };
+
             const dateStr = now.toLocaleDateString('en-US', options).toUpperCase();
             document.getElementById('live-date').innerText = dateStr;
 
@@ -377,10 +465,11 @@
             }
         }
 
-        // Energy Button Selection
         function setEnergy(level, statusLabel) {
             playChime();
+
             const buttons = document.querySelectorAll('.energy-btn');
+
             buttons.forEach((btn, idx) => {
                 if (idx + 1 === level) {
                     btn.classList.add('active');
@@ -388,6 +477,7 @@
                     btn.classList.remove('active');
                 }
             });
+
             document.getElementById('energy-status-text').innerText = statusLabel;
 
             try {
@@ -396,7 +486,6 @@
             } catch (e) {}
         }
 
-        // Boss Lady Mindset Quotes
         const quotes = [
             "IT'S ME VS. ME. EVOLUTION IS THE ONLY COMPETITION.",
             "DANCE YOUR DANCE. YOUR JOURNEY. YOUR TIMING. YOUR LIFE.",
@@ -416,9 +505,10 @@
 
         function nextQuote() {
             playWoodClick();
-            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
-            const textEl = document.getElementById('quote-text');
 
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+
+            const textEl = document.getElementById('quote-text');
             textEl.style.opacity = '0';
 
             setTimeout(() => {
@@ -427,7 +517,6 @@
             }, 150);
         }
 
-        // Pastel Bar Toggle
         function toggleThemeBar() {
             playWoodClick();
             document.getElementById('pastel-bar').classList.toggle('hidden');
@@ -436,16 +525,19 @@
         function applyTheme(themeName) {
             const root = document.documentElement;
             const selected = validThemes.includes(themeName) ? themeName : 'aqua';
+
             if (selected === 'aqua') {
                 root.removeAttribute('data-theme');
             } else {
                 root.setAttribute('data-theme', selected);
             }
+
             return selected;
         }
 
         function setPastelTheme(themeName) {
             playChime();
+
             const selected = applyTheme(themeName);
 
             try {
@@ -455,26 +547,29 @@
             document.getElementById('pastel-bar').classList.add('hidden');
         }
 
-        // Init on Load
         window.onload = function() {
             updateTimeAndGreeting();
 
             try {
                 const savedEnergyLevel = localStorage.getItem('boss_widget_energy_level');
                 const savedEnergyLabel = localStorage.getItem('boss_widget_energy_label');
+
                 if (savedEnergyLevel && savedEnergyLabel) {
                     const btns = document.querySelectorAll('.energy-btn');
-                    btns.forEach((b, i) => {
-                        if (i + 1 === parseInt(savedEnergyLevel)) {
-                            b.classList.add('active');
+
+                    btns.forEach((btn, idx) => {
+                        if (idx + 1 === parseInt(savedEnergyLevel)) {
+                            btn.classList.add('active');
                         } else {
-                            b.classList.remove('active');
+                            btn.classList.remove('active');
                         }
                     });
+
                     document.getElementById('energy-status-text').innerText = savedEnergyLabel;
                 }
 
                 const savedPastel = localStorage.getItem('greeting_widget_pastel');
+
                 if (savedPastel) {
                     applyTheme(savedPastel);
                 }
