@@ -159,46 +159,139 @@
             font-family: 'Cormorant Garamond', serif;
         }
 
+        /* Main glass widget */
         .widget-sheet {
-            background-color: var(--card-bg);
-            border: 1px solid var(--pastel-border);
-            box-shadow: 0 8px 24px -10px rgba(30, 24, 26, 0.08);
-            transition: border-color 0.3s ease;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.88),
+                rgba(255,255,255,.62) 48%,
+                rgba(255,255,255,.46)
+            );
+            border: 1px solid rgba(255,255,255,.82);
+            outline: 1px solid var(--pastel-border);
+            box-shadow:
+                0 22px 55px -20px rgba(46,38,40,.12),
+                inset 0 1.5px 1px rgba(255,255,255,.95),
+                0 5px 18px rgba(255,255,255,.28);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            transition: border-color .3s ease, background .3s ease;
         }
 
+        /* White date header */
         .colored-header-banner {
-            background: var(--header-bg);
-            box-shadow: 0 6px 18px -8px rgba(30, 24, 26, 0.22);
-            transition: background 0.3s ease;
+            position: relative;
+            background: rgba(255,255,255,.94) !important;
+            border: 1px solid rgba(255,255,255,.95) !important;
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,1),
+                0 5px 16px rgba(60,50,55,.045) !important;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            transition: background .3s ease;
         }
 
+        /* Date text follows selected pastel */
+        .colored-header-banner #live-date {
+            color: var(--text-accent) !important;
+        }
+
+        /* Thin pastel line underneath date */
+        .colored-header-banner::after {
+            content: "";
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: -4px;
+            height: 2px;
+            border-radius: 10px;
+            background: var(--today-ring);
+            opacity: .85;
+        }
+
+        /* Subtle pastel switch button */
+        .colored-header-banner button {
+            color: var(--text-accent) !important;
+            background: var(--pastel-soft) !important;
+            border: 1px solid var(--pastel-border) !important;
+            box-shadow: none !important;
+            transition: background .2s ease, border-color .2s ease;
+        }
+
+        .colored-header-banner button:hover {
+            background: var(--pastel-check) !important;
+        }
+
+        /* Glass inner sections */
         .inner-box {
-            background-color: var(--pastel-soft);
-            border: 1px solid var(--pastel-border);
-            transition: background-color 0.3s ease, border-color 0.3s ease;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.68),
+                rgba(255,255,255,.34)
+            );
+            border: 1px solid rgba(255,255,255,.82);
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,.9),
+                0 8px 20px rgba(60,50,55,.045);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            transition: background .3s ease, border-color .3s ease;
         }
 
+        /* Pastel quote card */
+        .quote-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.18),
+                    rgba(255,255,255,.08)
+                ),
+                var(--quote-tint);
+            border: 1px solid rgba(255,255,255,.72);
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,.78),
+                0 5px 14px rgba(60,50,55,.035);
+            backdrop-filter: blur(18px) saturate(135%);
+            -webkit-backdrop-filter: blur(18px) saturate(135%);
+        }
+
+        /* Energy buttons */
         .energy-btn {
-            background-color: #FFFFFF;
-            border: 1px solid var(--pastel-border);
-            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.92),
+                rgba(255,255,255,.7)
+            );
+            border: 1px solid rgba(255,255,255,.9);
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,.95),
+                0 3px 9px rgba(60,50,55,.045);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition:
+                background-color .15s ease,
+                border-color .15s ease,
+                transform .12s ease;
             cursor: pointer;
         }
 
         .energy-btn:hover {
-            background-color: var(--pastel-soft);
+            background: var(--pastel-soft);
             border-color: var(--today-ring);
         }
 
         .energy-btn:active {
-            transform: scale(0.95);
+            transform: scale(.95);
         }
 
         .energy-btn.active {
-            background-color: var(--pastel-check);
+            background: var(--pastel-check);
             border: 1.5px solid var(--today-ring);
             color: var(--pastel-check-text);
             font-weight: 700;
+            box-shadow:
+                inset 0 1px 1px rgba(255,255,255,.72),
+                0 4px 12px rgba(60,50,55,.07);
         }
 
         .text-accent-color {
@@ -209,63 +302,10 @@
             color: var(--text-muted);
         }
 
-        /* Glassmorphism treatment */
-        .widget-sheet {
-            background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.62) 48%, rgba(255,255,255,.46));
-            border: 1px solid rgba(255,255,255,.82);
-            outline: 1px solid var(--pastel-border);
-            box-shadow: 0 22px 55px -20px rgba(46,38,40,.12),
-                        inset 0 1.5px 1px rgba(255,255,255,.95),
-                        0 5px 18px rgba(255,255,255,.28);
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            transition: border-color .3s ease, background .3s ease;
-        }
-
-        .colored-header-banner {
-            background: linear-gradient(135deg, rgba(255,255,255,.23), transparent 42%), var(--header-bg);
-            border: 1px solid rgba(255,255,255,.42);
-            box-shadow: 0 9px 24px -9px rgba(30,24,26,.2),
-                        inset 0 1px 1px rgba(255,255,255,.42);
-            backdrop-filter: blur(18px) saturate(155%);
-            -webkit-backdrop-filter: blur(18px) saturate(155%);
-            transition: background .3s ease;
-        }
-
-        .inner-box {
-            background: linear-gradient(145deg, rgba(255,255,255,.68), rgba(255,255,255,.34));
-            border: 1px solid rgba(255,255,255,.82);
-            box-shadow: inset 0 1px 1px rgba(255,255,255,.9),
-                        0 8px 20px rgba(60,50,55,.045);
-            backdrop-filter: blur(20px) saturate(165%);
-            -webkit-backdrop-filter: blur(20px) saturate(165%);
-            transition: background .3s ease, border-color .3s ease;
-        }
-
-        /* Brighter pastel quote card: visible colour, still soft and calm. */
-        .quote-card {
-            background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.08)), var(--quote-tint);
-            border: 1px solid rgba(255,255,255,.72);
-            box-shadow: inset 0 1px 1px rgba(255,255,255,.78),
-                        0 5px 14px rgba(60,50,55,.035);
-            backdrop-filter: blur(18px) saturate(135%);
-            -webkit-backdrop-filter: blur(18px) saturate(135%);
-        }
-
-        .energy-btn {
-            background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(255,255,255,.7));
-            border: 1px solid rgba(255,255,255,.9);
-            box-shadow: inset 0 1px 1px rgba(255,255,255,.95),
-                        0 3px 9px rgba(60,50,55,.045);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .energy-btn.active {
-            background: var(--pastel-check);
-            border: 1.5px solid var(--today-ring);
-            box-shadow: inset 0 1px 1px rgba(255,255,255,.72),
-                        0 4px 12px rgba(60,50,55,.07);
+        /* Smooth theme menu */
+        #pastel-bar {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
     </style>
 </head>
@@ -275,18 +315,29 @@
     <div class="w-full max-w-[300px] widget-sheet rounded-2xl p-4">
 
         <!-- DATE AND THEME SWITCHER -->
-        <div class="colored-header-banner rounded-xl px-3.5 py-2.5 mb-3 flex items-center justify-between gap-2 text-white">
-            <span id="live-date" class="text-[10px] font-semibold uppercase tracking-wider text-white/95">
+        <div class="colored-header-banner rounded-xl px-3.5 py-2.5 mb-3 flex items-center justify-between gap-2">
+
+            <span id="live-date" class="text-[10px] font-semibold uppercase tracking-wider">
                 TUESDAY, DEC 8
             </span>
 
-            <button type="button" onclick="toggleThemeBar()" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-colors" title="Switch soft pastel accent">
+            <button
+                type="button"
+                onclick="toggleThemeBar()"
+                class="px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-colors"
+                title="Switch soft pastel accent"
+            >
                 Pastel
             </button>
+
         </div>
 
         <!-- PASTEL ACCENT SWITCHER -->
-        <div id="pastel-bar" class="hidden mb-3 p-2 rounded-xl border border-[var(--pastel-border)] grid grid-cols-2 gap-1.5" style="background-color: var(--pastel-soft);">
+        <div
+            id="pastel-bar"
+            class="hidden mb-3 p-2 rounded-xl border border-[var(--pastel-border)] grid grid-cols-2 gap-1.5"
+            style="background-color: var(--pastel-soft);"
+        >
 
             <button type="button" onclick="setPastelTheme('aqua')" class="flex items-center gap-1.5 px-2 py-1 rounded-md bg-white text-[10px] font-semibold border border-[#D9EFEA] text-[#3A7A74] text-left">
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #74BFB8;"></span>
@@ -337,43 +388,96 @@
                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color: #D4A16A;"></span>
                 <span class="truncate">Butterscotch</span>
             </button>
+
         </div>
 
         <!-- GREETING -->
         <div class="mb-3 px-0.5">
-            <h1 id="greeting-heading" class="serif-title text-2xl font-semibold tracking-tight leading-tight" style="color: var(--text-main);">
-                Good Morning,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>
+            <h1
+                id="greeting-heading"
+                class="serif-title text-2xl font-semibold tracking-tight leading-tight"
+                style="color: var(--text-main);"
+            >
+                Good Morning,<br>
+                <span class="italic font-medium text-accent-color">Gorgeous 💫</span>
             </h1>
         </div>
 
         <!-- ENERGY LEVEL -->
         <div class="inner-box rounded-xl p-2.5 mb-2.5">
+
             <div class="flex items-center justify-between mb-1.5">
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-muted-color">Energy Level</span>
-                <span id="energy-status-text" class="text-[10px] font-semibold text-accent-color">soft & cozy ☕</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-muted-color">
+                    Energy Level
+                </span>
+
+                <span id="energy-status-text" class="text-[10px] font-semibold text-accent-color">
+                    soft & cozy ☕
+                </span>
             </div>
 
             <div class="grid grid-cols-4 gap-1.5">
-                <button type="button" onclick="setEnergy(1, 'gentle & calm 🌧️')" class="energy-btn py-1.5 rounded-lg text-sm flex items-center justify-center" title="Gentle & Calm">🌧️</button>
-                <button type="button" onclick="setEnergy(2, 'soft & cozy ☕')" class="energy-btn active py-1.5 rounded-lg text-sm flex items-center justify-center" title="Soft & Cozy">☕</button>
-                <button type="button" onclick="setEnergy(3, 'blooming & aligned 🌸')" class="energy-btn py-1.5 rounded-lg text-sm flex items-center justify-center" title="Blooming & Aligned">🌸</button>
-                <button type="button" onclick="setEnergy(4, 'unstoppable & focused ⚡')" class="energy-btn py-1.5 rounded-lg text-sm flex items-center justify-center" title="Unstoppable & Focused">⚡</button>
+
+                <button
+                    type="button"
+                    onclick="setEnergy(1, 'gentle & calm 🌧️')"
+                    class="energy-btn py-1.5 rounded-lg text-sm flex items-center justify-center"
+                    title="Gentle & Calm"
+                >🌧️</button>
+
+                <button
+                    type="button"
+                    onclick="setEnergy(2, 'soft & cozy ☕')"
+                    class="energy-btn active py-1.5 rounded-lg text-sm flex items-center justify-center"
+                    title="Soft & Cozy"
+                >☕</button>
+
+                <button
+                    type="button"
+                    onclick="setEnergy(3, 'blooming & aligned 🌸')"
+                    class="energy-btn py-1.5 rounded-lg text-sm flex items-center justify-center"
+                    title="Blooming & Aligned"
+                >🌸</button>
+
+                <button
+                    type="button"
+                    onclick="setEnergy(4, 'unstoppable & focused ⚡')"
+                    class="energy-btn py-1.5 rounded-lg text-sm flex items-center justify-center"
+                    title="Unstoppable & Focused"
+                >⚡</button>
+
             </div>
         </div>
 
         <!-- MINDSET QUOTES -->
         <div class="inner-box quote-card rounded-xl p-2.5">
-            <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-muted-color">Mindset Shift</span>
 
-                <button type="button" onclick="nextQuote()" aria-label="Refresh Quote" class="px-1.5 py-0.5 rounded-md bg-white border border-[var(--pastel-border)] text-[9px] font-semibold text-accent-color hover:opacity-80 transition-opacity" title="Next quote">
+            <div class="flex items-center justify-between mb-1">
+
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-muted-color">
+                    Mindset Shift
+                </span>
+
+                <button
+                    type="button"
+                    onclick="nextQuote()"
+                    aria-label="Refresh Quote"
+                    class="px-1.5 py-0.5 rounded-md bg-white border border-[var(--pastel-border)] text-[9px] font-semibold text-accent-color hover:opacity-80 transition-opacity"
+                    title="Next quote"
+                >
                     Next
                 </button>
+
             </div>
 
-            <p id="quote-text" class="serif-title text-[15px] italic leading-snug font-semibold tracking-wide transition-opacity duration-150" style="color: var(--text-main);">
+            <p
+                id="quote-text"
+                class="serif-title text-[15px] italic leading-snug font-semibold tracking-wide transition-opacity duration-150"
+                style="color: var(--text-main);"
+            >
                 "IT'S ME VS. ME. EVOLUTION IS THE ONLY COMPETITION."
             </p>
+
         </div>
 
     </div>
@@ -396,72 +500,120 @@
 
         function initAudio() {
             if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                audioCtx = new (
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+            }
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
             }
         }
 
         function playChime() {
             try {
                 initAudio();
+
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
 
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.12);
 
-                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc.frequency.setValueAtTime(
+                    523.25,
+                    audioCtx.currentTime
+                );
+
+                osc.frequency.exponentialRampToValueAtTime(
+                    659.25,
+                    audioCtx.currentTime + 0.12
+                );
+
+                gain.gain.setValueAtTime(
+                    0.08,
+                    audioCtx.currentTime
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    audioCtx.currentTime + 0.3
+                );
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
 
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.3);
+
             } catch (e) {}
         }
 
         function playWoodClick() {
             try {
                 initAudio();
+
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
 
                 osc.type = 'triangle';
-                osc.frequency.setValueAtTime(180, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.04);
 
-                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+                osc.frequency.setValueAtTime(
+                    180,
+                    audioCtx.currentTime
+                );
+
+                osc.frequency.exponentialRampToValueAtTime(
+                    40,
+                    audioCtx.currentTime + 0.04
+                );
+
+                gain.gain.setValueAtTime(
+                    0.1,
+                    audioCtx.currentTime
+                );
+
+                gain.gain.exponentialRampToValueAtTime(
+                    0.001,
+                    audioCtx.currentTime + 0.04
+                );
 
                 osc.connect(gain);
                 gain.connect(audioCtx.destination);
 
                 osc.start();
                 osc.stop(audioCtx.currentTime + 0.04);
+
             } catch (e) {}
         }
 
         function updateTimeAndGreeting() {
             const now = new Date();
+
             const options = {
                 weekday: 'long',
                 month: 'short',
                 day: 'numeric'
             };
 
-            const dateStr = now.toLocaleDateString('en-US', options).toUpperCase();
+            const dateStr = now
+                .toLocaleDateString('en-US', options)
+                .toUpperCase();
+
             document.getElementById('live-date').innerText = dateStr;
 
             const hour = now.getHours();
             const greetingEl = document.getElementById('greeting-heading');
 
             if (hour >= 5 && hour < 12) {
-                greetingEl.innerHTML = `Good Morning,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>`;
+                greetingEl.innerHTML =
+                    `Good Morning,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>`;
             } else if (hour >= 12 && hour < 18) {
-                greetingEl.innerHTML = `Good Afternoon,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>`;
+                greetingEl.innerHTML =
+                    `Good Afternoon,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>`;
             } else {
-                greetingEl.innerHTML = `Good Evening,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>`;
+                greetingEl.innerHTML =
+                    `Good Evening,<br><span class="italic font-medium text-accent-color">Gorgeous 💫</span>`;
             }
         }
 
@@ -478,7 +630,8 @@
                 }
             });
 
-            document.getElementById('energy-status-text').innerText = statusLabel;
+            document.getElementById('energy-status-text').innerText =
+                statusLabel;
 
             try {
                 localStorage.setItem('boss_widget_energy_level', level);
@@ -506,25 +659,35 @@
         function nextQuote() {
             playWoodClick();
 
-            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+            currentQuoteIndex =
+                (currentQuoteIndex + 1) % quotes.length;
 
             const textEl = document.getElementById('quote-text');
+
             textEl.style.opacity = '0';
 
             setTimeout(() => {
-                textEl.innerText = `"${quotes[currentQuoteIndex]}"`;
+                textEl.innerText =
+                    `"${quotes[currentQuoteIndex]}"`;
+
                 textEl.style.opacity = '1';
             }, 150);
         }
 
         function toggleThemeBar() {
             playWoodClick();
-            document.getElementById('pastel-bar').classList.toggle('hidden');
+
+            document
+                .getElementById('pastel-bar')
+                .classList.toggle('hidden');
         }
 
         function applyTheme(themeName) {
             const root = document.documentElement;
-            const selected = validThemes.includes(themeName) ? themeName : 'aqua';
+
+            const selected = validThemes.includes(themeName)
+                ? themeName
+                : 'aqua';
 
             if (selected === 'aqua') {
                 root.removeAttribute('data-theme');
@@ -541,40 +704,52 @@
             const selected = applyTheme(themeName);
 
             try {
-                localStorage.setItem('greeting_widget_pastel', selected);
+                localStorage.setItem(
+                    'greeting_widget_pastel',
+                    selected
+                );
             } catch (e) {}
 
-            document.getElementById('pastel-bar').classList.add('hidden');
+            document
+                .getElementById('pastel-bar')
+                .classList.add('hidden');
         }
 
         window.onload = function() {
             updateTimeAndGreeting();
 
             try {
-                const savedEnergyLevel = localStorage.getItem('boss_widget_energy_level');
-                const savedEnergyLabel = localStorage.getItem('boss_widget_energy_label');
+                const savedEnergyLevel =
+                    localStorage.getItem('boss_widget_energy_level');
+
+                const savedEnergyLabel =
+                    localStorage.getItem('boss_widget_energy_label');
 
                 if (savedEnergyLevel && savedEnergyLabel) {
                     const btns = document.querySelectorAll('.energy-btn');
 
                     btns.forEach((btn, idx) => {
-                        if (idx + 1 === parseInt(savedEnergyLevel)) {
+                        if (idx + 1 === parseInt(savedEnergyLevel, 10)) {
                             btn.classList.add('active');
                         } else {
                             btn.classList.remove('active');
                         }
                     });
 
-                    document.getElementById('energy-status-text').innerText = savedEnergyLabel;
+                    document.getElementById('energy-status-text').innerText =
+                        savedEnergyLabel;
                 }
 
-                const savedPastel = localStorage.getItem('greeting_widget_pastel');
+                const savedPastel =
+                    localStorage.getItem('greeting_widget_pastel');
 
                 if (savedPastel) {
                     applyTheme(savedPastel);
                 }
+
             } catch (e) {}
         };
     </script>
+
 </body>
 </html>
